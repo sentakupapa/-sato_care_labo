@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATO CARE LABO | 高級衣類専門クリーニング</title>
+  <meta name="description" content="大切な衣類を、プロの手で。サトウケアラボは御殿場・静岡エリアの高級衣類専門クリーニングサービスです。ダウン・カシミヤ・レザーなど繊細な素材を職人技術で丁寧にケアします。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f9f6f1;
+      --ivory: #fdfaf5;
+      --charcoal: #1c1c1c;
+      --warm-gray: #6b6460;
+      --light-gray: #e8e3dc;
+      --gold: #b8996e;
+      --gold-light: #d4b98a;
+      --gold-dark: #8a6f4e;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(253,250,245,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light-gray);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: .12em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-decoration: none;
+      color: var(--warm-gray);
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-decoration: none;
+      color: var(--white);
+      background: var(--charcoal);
+      padding: .55rem 1.5rem;
+      border-radius: 2px;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--gold-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .9rem;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.5;
+      letter-spacing: .04em;
+      color: var(--charcoal);
+      margin-bottom: 2rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold-dark);
+    }
+
+    .hero-desc {
+      font-size: .95rem;
+      color: var(--warm-gray);
+      line-height: 1.9;
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-decoration: none;
+      color: var(--white);
+      background: var(--charcoal);
+      padding: 1rem 2.5rem;
+      border-radius: 2px;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: color .2s;
+    }
+    .btn-secondary:hover { color: var(--gold-dark); }
+    .btn-secondary::after {
+      content: '→';
+      transition: transform .2s;
+    }
+    .btn-secondary:hover::after { transform: translateX(4px); }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .hero-visual-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .85;
+    }
+
+    /* Decorative fabric texture overlay */
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(184,153,110,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 1rem;
+    }
+    .hero-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .hero-badge-text {
+      font-size: .6rem;
+      letter-spacing: .1em;
+      color: var(--gold-light);
+    }
+
+    /* SVG illustration placeholder */
+    .fabric-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--charcoal);
+      padding: 2.5rem 6rem;
+      display: flex;
+      justify-content: space-around;
+      gap: 2rem;
+    }
+    .stat-item {
+      text-align: center;
+      color: var(--white);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+      margin-bottom: .35rem;
+    }
+    .stat-label {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.6);
+    }
+
+    /* ── SECTION COMMON ── */
+    .section {
+      padding: 7rem 6rem;
+    }
+    .section-alt { background: var(--cream); }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    .section-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: .05em;
+      line-height: 1.6;
+      color: var(--charcoal);
+    }
+    .section-divider {
+      width: 3rem;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+    }
+    .section-subtitle {
+      font-size: .9rem;
+      color: var(--warm-gray);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--light-gray);
+      border-radius: 3px;
+      transition: box-shadow .3s, transform .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transition: transform .3s;
+      transform-origin: left;
+    }
+    .service-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,.08); transform: translateY(-4px); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .service-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: .75rem;
+      color: var(--charcoal);
+    }
+    .service-desc {
+      font-size: .85rem;
+      color: var(--warm-gray);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold-dark);
+    }
+    .service-price span {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: .75rem;
+      color: var(--warm-gray);
+    }
+
+    /* ── PROCESS ── */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: var(--light-gray);
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+    .step-number {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      background: var(--ivory);
+      position: relative;
+      z-index: 1;
+    }
+    .step-number-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold-dark);
+    }
+    .step-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: .95rem;
+      font-weight: 500;
+      margin-bottom: .75rem;
+      color: var(--charcoal);
+    }
+    .step-desc {
+      font-size: .8rem;
+      color: var(--warm-gray);
+      line-height: 1.85;
+    }
+
+    /* ── FEATURES ── */
+    .features-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .features-visual {
+      aspect-ratio: 4/5;
+      background: var(--light-gray);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+    .features-visual-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .feature-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    .feature-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: .4;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 2rem;
+      text-align: right;
+    }
+    .feature-content {}
+    .feature-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: .5rem;
+      color: var(--charcoal);
+    }
+    .feature-desc {
+      font-size: .85rem;
+      color: var(--warm-gray);
+      line-height: 1.85;
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      border: 1px solid var(--light-gray);
+      border-radius: 3px;
+      padding: 2.5rem 2rem;
+      background: var(--white);
+      text-align: center;
+      transition: box-shadow .3s;
+    }
+    .pricing-card.featured {
+      border-color: var(--gold);
+      background: var(--charcoal);
+      position: relative;
+    }
+    .pricing-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,.08); }
+    .pricing-badge {
+      position: absolute;
+      top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--white);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      padding: .3rem 1rem;
+      border-radius: 0 0 4px 4px;
+    }
+    .pricing-category {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      color: var(--warm-gray);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .pricing-card.featured .pricing-category { color: var(--gold-light); }
+    .pricing-item-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+    .pricing-card.featured .pricing-item-name { color: var(--white); }
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--gold-dark);
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+    .pricing-card.featured .pricing-price { color: var(--gold-light); }
+    .pricing-from {
+      font-size: .7rem;
+      color: var(--warm-gray);
+      margin-bottom: 2rem;
+    }
+    .pricing-card.featured .pricing-from { color: rgba(255,255,255,.5); }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      font-size: .8rem;
+      color: var(--warm-gray);
+      line-height: 2.1;
+    }
+    .pricing-card.featured .pricing-features { color: rgba(255,255,255,.7); }
+    .pricing-features li::before { content: '✓ '; color: var(--gold); }
+
+    /* ── AREA ── */
+    .area-section {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 7rem 6rem;
+      text-align: center;
+    }
+    .area-section .section-eyebrow { color: var(--gold-light); }
+    .area-section .section-title { color: var(--white); }
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+    .area-tag {
+      border: 1px solid rgba(184,153,110,.4);
+      color: var(--gold-light);
+      padding: .6rem 1.5rem;
+      border-radius: 2px;
+      font-size: .8rem;
+      letter-spacing: .1em;
+    }
+
+    /* ── INSTAGRAM ── */
+    .instagram-section {
+      padding: 5rem 6rem;
+      text-align: center;
+      background: var(--cream);
+    }
+    .ig-handle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      color: var(--charcoal);
+      margin-bottom: .5rem;
+    }
+    .ig-handle a {
+      text-decoration: none;
+      color: inherit;
+      transition: color .2s;
+    }
+    .ig-handle a:hover { color: var(--gold-dark); }
+    .ig-sub {
+      font-size: .85rem;
+      color: var(--warm-gray);
+      margin-bottom: 2.5rem;
+    }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .75rem;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+    .ig-placeholder {
+      aspect-ratio: 1;
+      background: var(--light-gray);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      opacity: .5;
+    }
+    .ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      text-decoration: none;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+      padding: .75rem 2rem;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      border-radius: 2px;
+      transition: background .2s, color .2s;
+    }
+    .ig-btn:hover { background: var(--charcoal); color: var(--white); }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 8rem 6rem;
+      text-align: center;
+      background: var(--ivory);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'CARE';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18rem;
+      font-weight: 300;
+      color: var(--light-gray);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      letter-spacing: .2em;
+      white-space: nowrap;
+    }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.25rem;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+    .cta-desc {
+      font-size: .9rem;
+      color: var(--warm-gray);
+      margin-bottom: 3rem;
+      line-height: 1.9;
+    }
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-large {
+      font-size: .9rem;
+      padding: 1.1rem 3rem;
+      letter-spacing: .1em;
+    }
+    .btn-outline {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+      padding: 1.1rem 3rem;
+      font-size: .9rem;
+      letter-spacing: .1em;
+      border-radius: 2px;
+      transition: background .25s, color .25s;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,.6);
+      padding: 4rem 6rem 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-brand span { color: var(--gold-light); }
+    .footer-tagline {
+      font-size: .8rem;
+      line-height: 1.85;
+    }
+    .footer-col-title {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .footer-links {
+      list-style: none;
+      font-size: .82rem;
+      line-height: 2.2;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,.6);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .75rem;
+    }
+    .footer-insta {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: .1em;
+      transition: opacity .2s;
+    }
+    .footer-insta:hover { opacity: .7; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 1.25rem 2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 45vw; }
+      .hero-text { padding: 4rem 2.5rem; }
+      .hero-title { font-size: 2.25rem; }
+      .section { padding: 5rem 2.5rem; }
+      .stats-bar { padding: 2rem 2.5rem; flex-wrap: wrap; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .process-steps::before { display: none; }
+      .features-layout { grid-template-columns: 1fr; }
+      .features-visual { aspect-ratio: 16/9; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .area-section { padding: 5rem 2.5rem; }
+      .instagram-section { padding: 5rem 2.5rem; }
+      .cta-section { padding: 6rem 2.5rem; }
+      footer { padding: 4rem 2.5rem 2rem; }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .cta-section::before { font-size: 8rem; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .2s; }
+    .fade-up:nth-child(4) { transition-delay: .3s; }
+    .fade-up:nth-child(5) { transition-delay: .4s; }
+    .fade-up:nth-child(6) { transition-delay: .5s; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">SATO <span>CARE</span> LABO</a>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#process">ご利用の流れ</a></li>
+    <li><a href="#features">こだわり</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">無料相談</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Premium Garment Care</p>
+    <h1 class="hero-title">
+      大切な衣類を、<br />
+      <em>職人の手で</em><br />
+      甦らせる。
+    </h1>
+    <p class="hero-desc">
+      ダウンジャケット、カシミヤ、レザー、着物——<br />
+      大切にしてきた衣類ほど、クリーニングは怖い。<br />
+      サトウケアラボは、御殿場・静岡エリアで<br />
+      高級衣類専門のプレミアムクリーニングを提供します。
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary btn-large">クリーニングを相談する</a>
+      <a href="#process" class="btn-secondary">ご利用の流れ</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <svg class="fabric-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background -->
+        <rect width="600" height="700" fill="#f0ebe3"/>
+
+        <!-- Fabric texture lines -->
+        <g opacity="0.15" stroke="#b8996e" stroke-width="0.5">
+          <line x1="0" y1="0" x2="600" y2="700"/>
+          <line x1="60" y1="0" x2="660" y2="700"/>
+          <line x1="120" y1="0" x2="720" y2="700"/>
+          <line x1="-60" y1="0" x2="540" y2="700"/>
+          <line x1="-120" y1="0" x2="480" y2="700"/>
+          <line x1="0" y1="0" x2="-600" y2="700"/>
+          <line x1="600" y1="0" x2="0" y2="700"/>
+          <line x1="660" y1="0" x2="60" y2="700"/>
+        </g>
+
+        <!-- Elegant hanger shape -->
+        <g transform="translate(300, 160)">
+          <!-- Hanger hook -->
+          <path d="M 0,-60 Q 0,-80 10,-85 Q 20,-90 20,-80 Q 20,-70 10,-68" fill="none" stroke="#8a6f4e" stroke-width="3" stroke-linecap="round"/>
+          <!-- Hanger body -->
+          <path d="M 0,-60 L -140,80 Q -160,95 -160,110 L 160,110 Q 160,95 140,80 Z" fill="none" stroke="#8a6f4e" stroke-width="2.5"/>
+          <!-- Hanger crossbar -->
+          <line x1="-160" y1="110" x2="160" y2="110" stroke="#8a6f4e" stroke-width="2.5"/>
+        </g>
+
+        <!-- Garment silhouette -->
+        <g transform="translate(300, 330)" opacity="0.6">
+          <path d="M -80,-80 L -120,-40 L -150,0 L -140,160 L 140,160 L 150,0 L 120,-40 L 80,-80 Q 40,-90 0,-92 Q -40,-90 -80,-80 Z" fill="#d4b98a" opacity="0.3"/>
+          <path d="M -80,-80 L -120,-40 L -150,0 L -140,160 L 140,160 L 150,0 L 120,-40 L 80,-80 Q 40,-90 0,-92 Q -40,-90 -80,-80 Z" fill="none" stroke="#b8996e" stroke-width="1.5"/>
+        </g>
+
+        <!-- Decorative circles -->
+        <circle cx="100" cy="580" r="60" fill="none" stroke="#b8996e" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="100" cy="580" r="40" fill="none" stroke="#b8996e" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="500" cy="120" r="80" fill="none" stroke="#b8996e" stroke-width="0.5" opacity="0.3"/>
+
+        <!-- Gold accent dots -->
+        <circle cx="480" cy="550" r="4" fill="#b8996e" opacity="0.6"/>
+        <circle cx="500" cy="570" r="2.5" fill="#b8996e" opacity="0.4"/>
+        <circle cx="460" cy="565" r="2" fill="#b8996e" opacity="0.3"/>
+
+        <!-- Japanese text accent -->
+        <text x="50" y="680" font-family="Georgia, serif" font-size="11" fill="#8a6f4e" opacity="0.5" letter-spacing="4">Premium Garment Care</text>
+      </svg>
+    </div>
+
+    <div class="hero-badge">
+      <span class="hero-badge-num">20<br/><span style="font-size:1rem">+</span></span>
+      <span class="hero-badge-text">YEARS<br/>EXPERIENCE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">1,000<small style="font-size:1.2rem">万</small></span>
+    <span class="stat-label">御殿場アウトレット 年間来場者数</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">98<small style="font-size:1.2rem">%</small></span>
+    <span class="stat-label">お客様満足度</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">50<small style="font-size:1.2rem">+</small></span>
+    <span class="stat-label">対応可能素材・ブランド数</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5<small style="font-size:1.2rem">日〜</small></span>
+    <span class="stat-label">最短仕上がり日数</span>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="section" id="services">
+  <div class="section-header">
+    <span class="section-eyebrow">Services</span>
+    <h2 class="section-title">対応サービス</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">
+      一般的なクリーニングでは断られてしまう素材・ブランドも、<br />
+      サトウケアラボにご相談ください。
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">🧥</span>
+      <h3 class="service-name">ダウンジャケット・コート</h3>
+      <p class="service-desc">
+        モンクレール・カナダグース・タトラスなど高級ダウンを専門ケア。羽毛の品質を保ちながら深部の汚れまで洗浄します。
+      </p>
+      <div class="service-price">¥14,300<span> 〜（税込）</span></div>
+    </div>
+
+    <div class="service-card fade-up">
+      <span class="service-icon">🧣</span>
+      <h3 class="service-name">カシミヤ・ニット</h3>
+      <p class="service-desc">
+        縮み・型崩れのリスクを最小限に抑えるウェットクリーニング。繊維の柔らかさを損なわず、毛玉も丁寧に処理します。
+      </p>
+      <div class="service-price">¥5,500<span> 〜（税込）</span></div>
+    </div>
+
+    <div class="service-card fade-up">
+      <span class="service-icon">👗</span>
+      <h3 class="service-name">ドレス・フォーマルウェア</h3>
+      <p class="service-desc">
+        ビーズ・刺繍・シルク素材のドレスも丁寧に対応。結婚式・パーティードレスの保管前クリーニングにも最適です。
+      </p>
+      <div class="service-price">¥8,800<span> 〜（税込）</span></div>
+    </div>
+
+    <div class="service-card fade-up">
+      <span class="service-icon">👜</span>
+      <h3 class="service-name">レザー・スエード</h3>
+      <p class="service-desc">
+        革製品専用の薬剤と手技で汚れを除去。乾燥・ひび割れを防ぎ、風合いを復元するコンディショニングも行います。
+      </p>
+      <div class="service-price">¥11,000<span> 〜（税込）</span></div>
+    </div>
+
+    <div class="service-card fade-up">
+      <span class="service-icon">👘</span>
+      <h3 class="service-name">着物・振袖</h3>
+      <p class="service-desc">
+        丸洗い・しみ抜き・汗抜きに対応。シーズンオフの保管前クリーニングから、着用後の緊急対応まで受け付けます。
+      </p>
+      <div class="service-price">¥8,800<span> 〜（税込）</span></div>
+    </div>
+
+    <div class="service-card fade-up">
+      <span class="service-icon">✨</span>
+      <h3 class="service-name">シミ抜き・特殊処理</h3>
+      <p class="service-desc">
+        ワイン・コーヒー・油染み・古いシミまで、薬剤と手作業で丁寧に除去。他店で断られたシミもご相談ください。
+      </p>
+      <div class="service-price">¥3,300<span> 〜（税込）</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="section section-alt" id="process">
+  <div class="section-header">
+    <span class="section-eyebrow">Process</span>
+    <h2 class="section-title">ご利用の流れ</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">
+      お預かりから返却まで、一点一点を丁寧に。
+    </p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step fade-up">
+      <div class="step-number">
+        <span class="step-number-inner">01</span>
+      </div>
+      <h3 class="step-title">ご相談・お見積り</h3>
+      <p class="step-desc">LINEまたは店頭へお持ちください。素材・汚れの状態を確認の上、お見積りをご提示します。</p>
+    </div>
+
+    <div class="process-step fade-up">
+      <div class="step-number">
+        <span class="step-number-inner">02</span>
+      </div>
+      <h3 class="step-title">お預かり</h3>
+      <p class="step-desc">一点ずつタグ付けし、専用の保管袋に入れて管理。大切なお品物を責任を持ってお預かりします。</p>
+    </div>
+
+    <div class="process-step fade-up">
+      <div class="step-number">
+        <span class="step-number-inner">03</span>
+      </div>
+      <h3 class="step-title">プロによるケア</h3>
+      <p class="step-desc">素材に合わせた洗浄・シミ抜き・乾燥・仕上げを丁寧に実施。必要に応じて状況をご報告します。</p>
+    </div>
+
+    <div class="process-step fade-up">
+      <div class="step-number">
+        <span class="step-number-inner">04</span>
+      </div>
+      <h3 class="step-title">ご返却</h3>
+      <p class="step-desc">ビフォーアフターのケアレポートとともにお返しします。宅配返却にも対応しています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="section" id="features">
+  <div class="features-layout">
+    <div class="features-visual">
+      <div class="features-visual-bg">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <rect width="400" height="500" fill="#e8e3dc"/>
+          <!-- Abstract fabric/craft visual -->
+          <g opacity="0.3">
+            <circle cx="200" cy="250" r="180" fill="none" stroke="#b8996e" stroke-width="1"/>
+            <circle cx="200" cy="250" r="140" fill="none" stroke="#b8996e" stroke-width="0.5"/>
+            <circle cx="200" cy="250" r="100" fill="none" stroke="#b8996e" stroke-width="0.5"/>
+          </g>
+
+          <!-- Craft hands / care symbol -->
+          <g transform="translate(200,250)">
+            <!-- Simple leaf/care icon -->
+            <path d="M 0,-80 Q 60,-40 60,20 Q 60,80 0,100 Q -60,80 -60,20 Q -60,-40 0,-80 Z" fill="#b8996e" opacity="0.25"/>
+            <path d="M 0,-80 Q 60,-40 60,20 Q 60,80 0,100 Q -60,80 -60,20 Q -60,-40 0,-80 Z" fill="none" stroke="#8a6f4e" stroke-width="2"/>
+            <line x1="0" y1="-80" x2="0" y2="100" stroke="#8a6f4e" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+          </g>
+
+          <text x="200" y="440" text-anchor="middle" font-family="Georgia" font-size="11" fill="#8a6f4e" opacity="0.7" letter-spacing="5">CRAFTSMANSHIP</text>
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-header" style="text-align:left; margin-bottom:3rem;">
+        <span class="section-eyebrow">Our Philosophy</span>
+        <h2 class="section-title">サトウケアラボの<br />こだわり</h2>
+        <div class="section-divider" style="margin-left:0;"></div>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item fade-up">
+          <span class="feature-num">1</span>
+          <div class="feature-content">
+            <h3 class="feature-title">ウェットクリーニング技術</h3>
+            <p class="feature-desc">ドライクリーニングでは落とせない皮脂・汗のタンパク質汚れを、水洗いで根本から除去。専門知識に基づいた温度・時間管理で素材へのダメージを最小化します。</p>
+          </div>
+        </div>
+
+        <div class="feature-item fade-up">
+          <span class="feature-num">2</span>
+          <div class="feature-content">
+            <h3 class="feature-title">一点一点の手作業仕上げ</h3>
+            <p class="feature-desc">機械任せにしない、職人によるシミ抜き・仕上げ。生地の状態を目で見て手で触れながら、最適な処理を判断します。</p>
+          </div>
+        </div>
+
+        <div class="feature-item fade-up">
+          <span class="feature-num">3</span>
+          <div class="feature-content">
+            <h3 class="feature-title">ケアレポートでの可視化</h3>
+            <p class="feature-desc">お返しの際には、処理内容・使用薬剤・注意点をまとめたケアレポートを同封。次回のお手入れにも役立てていただけます。</p>
+          </div>
+        </div>
+
+        <div class="feature-item fade-up">
+          <span class="feature-num">4</span>
+          <div class="feature-content">
+            <h3 class="feature-title">地域密着の信頼関係</h3>
+            <p class="feature-desc">御殿場・静岡エリアで長年培ってきた信頼をベースに、お客様一人ひとりのライフスタイルに合ったケアをご提案します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="section section-alt" id="pricing">
+  <div class="section-header">
+    <span class="section-eyebrow">Pricing</span>
+    <h2 class="section-title">料金案内</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">
+      お見積りは無料です。素材・状態によって変動しますので、<br />まずはお気軽にご相談ください。
+    </p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up">
+      <p class="pricing-category">Standard</p>
+      <h3 class="pricing-item-name">ニット・セーター類</h3>
+      <div class="pricing-price">¥5,500</div>
+      <p class="pricing-from">税込〜</p>
+      <ul class="pricing-features">
+        <li>カシミヤ・ウール対応</li>
+        <li>手洗い仕上げ</li>
+        <li>型崩れ防止乾燥</li>
+        <li>ケアレポート付</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card featured fade-up">
+      <span class="pricing-badge">POPULAR</span>
+      <p class="pricing-category">Premium</p>
+      <h3 class="pricing-item-name">ダウンジャケット</h3>
+      <div class="pricing-price">¥14,300</div>
+      <p class="pricing-from">税込〜</p>
+      <ul class="pricing-features">
+        <li>高級ダウン専用洗浄</li>
+        <li>羽毛復元乾燥</li>
+        <li>撥水加工オプション</li>
+        <li>ケアレポート付</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card fade-up">
+      <p class="pricing-category">Special</p>
+      <h3 class="pricing-item-name">着物・振袖</h3>
+      <div class="pricing-price">¥8,800</div>
+      <p class="pricing-from">税込〜</p>
+      <ul class="pricing-features">
+        <li>丸洗い・汗抜き対応</li>
+        <li>シミ抜き相談可</li>
+        <li>保管前クリーニング</li>
+        <li>ケアレポート付</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── AREA ── -->
+<section class="area-section">
+  <span class="section-eyebrow">Service Area</span>
+  <h2 class="section-title">対応エリア</h2>
+  <div class="section-divider"></div>
+  <p style="font-size:.9rem; color:rgba(255,255,255,.65); line-height:1.9; max-width:500px; margin:0 auto;">
+    御殿場・裾野・小山を中心に、宅配クリーニングにて静岡県全域・全国対応しています。
+  </p>
+  <div class="area-tags">
+    <span class="area-tag">御殿場市</span>
+    <span class="area-tag">裾野市</span>
+    <span class="area-tag">小山町</span>
+    <span class="area-tag">沼津市</span>
+    <span class="area-tag">三島市</span>
+    <span class="area-tag">富士市</span>
+    <span class="area-tag">静岡市</span>
+    <span class="area-tag">全国（宅配）</span>
+  </div>
+</section>
+
+<!-- ── INSTAGRAM ── -->
+<section class="instagram-section">
+  <p class="ig-handle">
+    <a href="https://www.instagram.com/sato_care_labo/" target="_blank" rel="noopener">@sato_care_labo</a>
+  </p>
+  <p class="ig-sub">Instagramでケアのビフォーアフターや衣類知識を毎日発信中</p>
+  <div class="ig-grid">
+    <div class="ig-placeholder">🧥</div>
+    <div class="ig-placeholder">✨</div>
+    <div class="ig-placeholder">👗</div>
+    <div class="ig-placeholder">🧣</div>
+    <div class="ig-placeholder">👘</div>
+  </div>
+  <a href="https://www.instagram.com/sato_care_labo/" target="_blank" rel="noopener" class="ig-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    Instagramをフォローする
+  </a>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+  <div class="cta-content">
+    <h2 class="cta-title">
+      まずは、お気軽に<br />
+      ご相談ください。
+    </h2>
+    <p class="cta-desc">
+      お見積りは無料です。LINEでお写真を送るだけで、<br />
+      素材・汚れを確認してご案内します。
+    </p>
+    <div class="cta-actions">
+      <a href="https://lin.ee/example" class="btn-primary btn-large" target="_blank" rel="noopener">LINEで相談する（無料）</a>
+      <a href="tel:0550-XX-XXXX" class="btn-outline">お電話でのご相談</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand">SATO <span>CARE</span> LABO</p>
+      <p class="footer-tagline">
+        大切な衣類を、職人の手で。<br />
+        御殿場・静岡エリアの<br />
+        高級衣類専門クリーニング。
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="#services">ダウンクリーニング</a></li>
+        <li><a href="#services">カシミヤ・ニット</a></li>
+        <li><a href="#services">ドレス・フォーマル</a></li>
+        <li><a href="#services">着物・振袖</a></li>
+        <li><a href="#services">シミ抜き</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Info</p>
+      <ul class="footer-links">
+        <li><a href="#process">ご利用の流れ</a></li>
+        <li><a href="#pricing">料金案内</a></li>
+        <li><a href="#features">こだわり</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-links">
+        <li>静岡県御殿場市</li>
+        <li><a href="tel:0550-XX-XXXX">TEL: 0550-XX-XXXX</a></li>
+        <li>営業時間: 10:00〜18:00</li>
+        <li>定休日: 水曜日</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Sato Care Labo. All rights reserved.</p>
+    <a href="https://www.instagram.com/sato_care_labo/" target="_blank" rel="noopener" class="footer-insta">@sato_care_labo</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
